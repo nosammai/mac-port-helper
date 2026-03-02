@@ -16,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
         if let button = statusItem.button {
-            button.image = NSImage(systemSymbolName: "network", accessibilityDescription: "PortHelper")
+            button.image = NSImage(systemSymbolName: "cable.connector", accessibilityDescription: "PortHelper")
         }
 
         killer.onStateChange = { [weak self] in
