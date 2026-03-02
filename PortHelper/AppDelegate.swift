@@ -27,6 +27,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         refresh()
     }
 
+    func applicationWillTerminate(_ notification: Notification) {
+        refreshTimer?.invalidate()
+    }
+
     // MARK: - Refresh
 
     @objc func refresh() {
