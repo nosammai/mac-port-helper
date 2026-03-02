@@ -36,8 +36,9 @@ final class ProcessKiller {
     /// Send SIGKILL immediately.
     func forceKill(pid: Int) {
         Darwin.kill(pid_t(pid), SIGKILL)
-        states.removeValue(forKey: pid)
+        timers[pid]?.cancel()
         timers.removeValue(forKey: pid)
+        states.removeValue(forKey: pid)
         onStateChange?()
     }
 
