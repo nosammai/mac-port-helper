@@ -8,12 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		0BA38E789F862934FD6904B4 /* PortHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */; };
+		2401735B7A020543048DF72F /* PortHelper.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortHelperApp.swift; sourceTree = "<group>"; };
 		1F7BF0B32C52C8389C212C29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A7F9861A5C31FFA3A1116086 /* PortHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PortHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = PortHelper.xcodeproj; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -21,10 +23,10 @@
 			isa = PBXGroup;
 			children = (
 				1F7BF0B32C52C8389C212C29 /* Info.plist */,
+				A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */,
 				02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */,
 			);
-			name = PortHelper;
-			path = .;
+			path = PortHelper;
 			sourceTree = "<group>";
 		};
 		3A07EABCCB7EFECA42230FF6 = {
@@ -51,6 +53,7 @@
 			buildConfigurationList = A38A3660948F5D21EF1414E7 /* Build configuration list for PBXNativeTarget "PortHelper" */;
 			buildPhases = (
 				3D1BEA2582131882058E4491 /* Sources */,
+				40537F641DC0A98FA3413F39 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -96,6 +99,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		40537F641DC0A98FA3413F39 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2401735B7A020543048DF72F /* PortHelper.xcodeproj in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		3D1BEA2582131882058E4491 /* Sources */ = {
@@ -176,8 +190,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = PortHelper/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -249,8 +265,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = PortHelper/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
