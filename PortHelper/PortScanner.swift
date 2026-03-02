@@ -1,6 +1,6 @@
 import Foundation
 
-final class PortScanner {
+final class PortScanner: Sendable {
 
     /// Runs `lsof` synchronously and returns deduplicated PortEntry list,
     /// filtering to ports >= 1024 only.
