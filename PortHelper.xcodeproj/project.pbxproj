@@ -8,23 +8,35 @@
 
 /* Begin PBXBuildFile section */
 		0BA38E789F862934FD6904B4 /* PortHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */; };
-		2401735B7A020543048DF72F /* PortHelper.xcodeproj in Resources */ = {isa = PBXBuildFile; fileRef = A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */; };
+		2104F4320E1EBE1CCF07A662 /* MenuBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31A46023A97990DC31E4C5DE /* MenuBuilder.swift */; };
+		71E1B43E2D2215F416CACC46 /* PortScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A01C13E66A363FBDD5207379 /* PortScanner.swift */; };
+		C0E44407207DF1AD275C053B /* ProcessKiller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FEC63A9F13FF56A1162E813 /* ProcessKiller.swift */; };
+		D1BB4B0B1887CF13716A5AE5 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7378096514C9DFF0729A71B3 /* AppDelegate.swift */; };
+		D1C05BB38F70473D39EE6126 /* PortEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAF85C94287983A1B35693E3 /* PortEntry.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortHelperApp.swift; sourceTree = "<group>"; };
 		1F7BF0B32C52C8389C212C29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		31A46023A97990DC31E4C5DE /* MenuBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBuilder.swift; sourceTree = "<group>"; };
+		6FEC63A9F13FF56A1162E813 /* ProcessKiller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessKiller.swift; sourceTree = "<group>"; };
+		7378096514C9DFF0729A71B3 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		A01C13E66A363FBDD5207379 /* PortScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortScanner.swift; sourceTree = "<group>"; };
 		A7F9861A5C31FFA3A1116086 /* PortHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PortHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; path = PortHelper.xcodeproj; sourceTree = "<group>"; };
+		FAF85C94287983A1B35693E3 /* PortEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PortEntry.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
 		2FBE3EFE35B959663A39B881 /* PortHelper */ = {
 			isa = PBXGroup;
 			children = (
+				7378096514C9DFF0729A71B3 /* AppDelegate.swift */,
 				1F7BF0B32C52C8389C212C29 /* Info.plist */,
-				A8D085CFEE8690F9C6C2EF63 /* PortHelper.xcodeproj */,
+				31A46023A97990DC31E4C5DE /* MenuBuilder.swift */,
+				FAF85C94287983A1B35693E3 /* PortEntry.swift */,
 				02A4B6400A3346DBFBDD453A /* PortHelperApp.swift */,
+				A01C13E66A363FBDD5207379 /* PortScanner.swift */,
+				6FEC63A9F13FF56A1162E813 /* ProcessKiller.swift */,
 			);
 			path = PortHelper;
 			sourceTree = "<group>";
@@ -53,7 +65,6 @@
 			buildConfigurationList = A38A3660948F5D21EF1414E7 /* Build configuration list for PBXNativeTarget "PortHelper" */;
 			buildPhases = (
 				3D1BEA2582131882058E4491 /* Sources */,
-				40537F641DC0A98FA3413F39 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -100,23 +111,17 @@
 		};
 /* End PBXProject section */
 
-/* Begin PBXResourcesBuildPhase section */
-		40537F641DC0A98FA3413F39 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				2401735B7A020543048DF72F /* PortHelper.xcodeproj in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXResourcesBuildPhase section */
-
 /* Begin PBXSourcesBuildPhase section */
 		3D1BEA2582131882058E4491 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D1BB4B0B1887CF13716A5AE5 /* AppDelegate.swift in Sources */,
+				2104F4320E1EBE1CCF07A662 /* MenuBuilder.swift in Sources */,
+				D1C05BB38F70473D39EE6126 /* PortEntry.swift in Sources */,
 				0BA38E789F862934FD6904B4 /* PortHelperApp.swift in Sources */,
+				71E1B43E2D2215F416CACC46 /* PortScanner.swift in Sources */,
+				C0E44407207DF1AD275C053B /* ProcessKiller.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
