@@ -38,7 +38,8 @@ final class MenuBuilder {
 
         menu.addItem(.separator())
 
-        let quitItem = NSMenuItem(title: "Quit PortHelper", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quitItem = NSMenuItem(title: "Quit PortHelper", action: nil, keyEquivalent: "q")
+        quitItem.onAction = { _ in onQuit() }
         menu.addItem(quitItem)
 
         return menu
@@ -103,16 +104,21 @@ final class MenuBuilder {
         }
     }
 
-    private func timeString(_ date: Date) -> String {
+    private static let timeFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "HH:mm:ss"
-        return f.string(from: date)
+        return f
+    }()
+
+    private func timeString(_ date: Date) -> String {
+        MenuBuilder.timeFormatter.string(from: date)
     }
 }
 
 // MARK: - NSButton action closure helper
 
-private var buttonActionKey = "buttonActionKey"
+// `var` required — address used as associated-object key via `&`
+private var buttonActionKey: UInt8 = 0
 
 extension NSButton {
     var onAction: ((NSButton) -> Void)? {
@@ -131,7 +137,8 @@ extension NSButton {
 
 // MARK: - NSMenuItem action closure helper
 
-private var menuItemActionKey = "menuItemActionKey"
+// `var` required — address used as associated-object key via `&`
+private var menuItemActionKey: UInt8 = 0
 
 extension NSMenuItem {
     var onAction: ((NSMenuItem) -> Void)? {
