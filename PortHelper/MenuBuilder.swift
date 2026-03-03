@@ -68,7 +68,7 @@ final class MenuBuilder {
         container.addArrangedSubview(label)
         container.addArrangedSubview(spacer)
         container.addArrangedSubview(button)
-        container.frame = CGRect(x: 0, y: 0, width: 280, height: 24)
+        container.frame = CGRect(x: 0, y: 0, width: 380, height: 24)
 
         return container
     }
@@ -118,7 +118,8 @@ final class MenuBuilder {
 // MARK: - NSButton action closure helper
 
 // `var` required — address used as associated-object key via `&`
-private var buttonActionKey: UInt8 = 0
+// `nonisolated(unsafe)` suppresses Swift 6 concurrency warning; the value is never read/written, only its address is used
+private nonisolated(unsafe) var buttonActionKey: UInt8 = 0
 
 extension NSButton {
     var onAction: ((NSButton) -> Void)? {
@@ -138,7 +139,8 @@ extension NSButton {
 // MARK: - NSMenuItem action closure helper
 
 // `var` required — address used as associated-object key via `&`
-private var menuItemActionKey: UInt8 = 0
+// `nonisolated(unsafe)` suppresses Swift 6 concurrency warning; the value is never read/written, only its address is used
+private nonisolated(unsafe) var menuItemActionKey: UInt8 = 0
 
 extension NSMenuItem {
     var onAction: ((NSMenuItem) -> Void)? {

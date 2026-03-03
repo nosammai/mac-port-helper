@@ -1,4 +1,5 @@
 import Foundation
+import Darwin
 
 final class PortScanner: Sendable {
 
@@ -43,8 +44,8 @@ final class PortScanner: Sendable {
             // NAME is second-to-last column; last column is "(LISTEN)"
             guard cols.count >= 9 else { continue }
 
-            let command = String(cols[0])
             guard let pid = Int(cols[1]) else { continue }
+            let command = fullProcessName(pid: pid) ?? unescapeLsofName(String(cols[0]))
 
             // NAME is the second-to-last column, format: address:port
             let name = String(cols[cols.count - 2])
@@ -77,5 +78,41 @@ final class PortScanner: Sendable {
             }
         }
         return result.sorted { $0.port < $1.port }
+    }
+
+    /// Returns the full process name for a given PID using proc_name(3),
+    /// which is not subject to lsof's 10-character COMMAND truncation.
+    /// Returns nil if the call fails (e.g. process has exited).
+    private func fullProcessName(pid: Int) -> String? {
+        var buffer = [CChar](repeating: 0, count: Int(MAXPATHLEN))
+        let ret = proc_name(Int32(pid), &buffer, UInt32(buffer.count))
+        guard ret > 0 else { return nil }
+        let name = String(cString: buffer)
+        return name.isEmpty ? nil : name
+    }
+
+    /// Converts lsof hex-escaped sequences (e.g. `\x20` → space) in process names.
+    private func unescapeLsofName(_ name: String) -> String {
+        var result = ""
+        var idx = name.startIndex
+        while idx < name.endIndex {
+            if name[idx] == "\\" {
+                let next = name.index(after: idx)
+                if next < name.endIndex && name[next] == "x" {
+                    let hexStart = name.index(after: next)
+                    let hexEnd = name.index(hexStart, offsetBy: 2, limitedBy: name.endIndex) ?? name.endIndex
+                    if hexEnd <= name.endIndex,
+                       let scalar = UInt32(name[hexStart..<hexEnd], radix: 16),
+                       let unicode = Unicode.Scalar(scalar) {
+                        result.append(Character(unicode))
+                        idx = hexEnd
+                        continue
+                    }
+                }
+            }
+            result.append(name[idx])
+            idx = name.index(after: idx)
+        }
+        return result
     }
 }
